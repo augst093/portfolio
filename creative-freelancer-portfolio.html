@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Freelancer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: #060606;
+      --line: #1a1a1a;
+      --text: #f5f7ff;
+      --muted: #9ca3b7;
+      --blue: #0052ff;
+      --pink: #ff007a;
+      --glow-blue: 0 0 28px rgba(0, 82, 255, 0.45);
+      --glow-pink: 0 0 28px rgba(255, 0, 122, 0.4);
+      --max: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Geist", "Roboto", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0, 82, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 84% 14%, rgba(255, 0, 122, 0.18), transparent 22%),
+        radial-gradient(circle at 74% 76%, rgba(0, 82, 255, 0.12), transparent 24%),
+        #000;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 90px 90px;
+      opacity: 0.18;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 88%);
+      pointer-events: none;
+      animation: driftGrid 16s linear infinite;
+    }
+
+    @keyframes driftGrid {
+      from { transform: translateY(0); }
+      to { transform: translateY(90px); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: revealUp 0.9s var(--ease) forwards;
+    }
+
+    .reveal-delay-1 { animation-delay: 0.1s; }
+    .reveal-delay-2 { animation-delay: 0.2s; }
+    .reveal-delay-3 { animation-delay: 0.3s; }
+    .reveal-delay-4 { animation-delay: 0.4s; }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 999px;
+      background: var(--pink);
+      box-shadow: var(--glow-pink);
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.8; }
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.85rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.92rem;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .header-link:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 0, 122, 0.45);
+      box-shadow: var(--glow-pink);
+    }
+
+    .hero {
+      padding: 4.5rem 0 2rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.7fr);
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .hero-meta {
+      align-self: start;
+      justify-self: end;
+      max-width: 20rem;
+      padding: 1.25rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-meta::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -30% auto;
+      width: 10rem;
+      height: 10rem;
+      background: radial-gradient(circle, rgba(255, 0, 122, 0.35), transparent 65%);
+      filter: blur(16px);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #c8d1f0;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(4rem, 9vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: -0.07em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .hero-title span {
+      display: block;
+      background: linear-gradient(90deg, #ffffff 0%, #b7c3ff 45%, #ff7cc0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      margin-top: 1.4rem;
+      max-width: 44rem;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.85;
+    }
+
+    .hero-intro {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #eef2ff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-width: 11.5rem;
+      padding: 1rem 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+    }
+
+    .button:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(0, 82, 255, 0.55);
+      box-shadow: var(--glow-blue);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, rgba(0, 82, 255, 0.95), rgba(255, 0, 122, 0.92));
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 0 0 rgba(0,0,0,0), var(--glow-blue), var(--glow-pink);
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 0 24px rgba(0,82,255,0.48), 0 0 36px rgba(255,0,122,0.36);
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      margin: 4rem 0 1.6rem;
+      background: linear-gradient(90deg, transparent, rgba(0, 82, 255, 0.8), rgba(255, 0, 122, 0.8), transparent);
+      background-size: 220% 100%;
+      animation: lineFlow 6s linear infinite;
+    }
+
+    @keyframes lineFlow {
+      0% { background-position: 0% 0; }
+      100% { background-position: 220% 0; }
+    }
+
+    .section {
+      padding: 1rem 0 5rem;
+    }
+
+    .section-title {
+      margin: 0 0 1.6rem;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .skills-list {
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 24px 0;
+      font-size: 20px;
+      border-bottom: 1px solid #1a1a1a;
+      position: relative;
+      transition: transform 0.35s var(--ease), padding-left 0.35s var(--ease), background 0.35s var(--ease);
+    }
+
+    .skill-row::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 82, 255, 0.8), rgba(255, 0, 122, 0.8), transparent);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .skill-row:hover {
+      transform: scale(1.01);
+      padding-left: 0.7rem;
+      background: linear-gradient(90deg, rgba(0,82,255,0.05), rgba(255,0,122,0.05));
+    }
+
+    .skill-row:hover::before {
+      opacity: 1;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: #eef2ff;
+    }
+
+    .skill-arrow {
+      color: #ff007a;
+      text-shadow: 0 0 16px rgba(255, 0, 122, 0.55);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 23rem;
+      padding: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background:
+        linear-gradient(160deg, rgba(0,82,255,0.18), rgba(255,0,122,0.16)),
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.16), transparent 26%),
+        linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.38) 90%);
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: var(--glow-blue), var(--glow-pink);
+    }
+
+    .project-card:hover .project-inner {
+      transform: translateY(-3.4rem);
+    }
+
+    .project-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .project-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 0.45rem 0.7rem;
+      margin-bottom: auto;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.22);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-title {
+      margin: 1rem 0 0.65rem;
+      font-family: "Syne", sans-serif;
+      font-size: 2rem;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .project-summary {
+      margin: 0;
+      color: #d8def3;
+      line-height: 1.8;
+      max-width: 28rem;
+    }
+
+    .project-hidden {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: 0 0 4rem;
+    }
+
+    .footer-panel {
+      padding: 1.4rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .footer-link {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .footer-link:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: var(--glow-blue), var(--glow-pink);
+    }
+
+    .footer-link small {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta {
+        justify-self: start;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body::before {
+        background-size: 58px 58px;
+      }
+
+      .header-inner {
+        padding: 0.85rem 0;
+      }
+
+      .header-link {
+        padding: 0.8rem 0.95rem;
+        font-size: 0.88rem;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 15vw, 5rem);
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .skill-row {
+        font-size: 1rem;
+        padding: 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="container header-inner">
+        <a class="logo reveal" href="#top">
+          <span>Studio</span>
+          <span class="logo-dot"></span>
+        </a>
+        <a class="header-link reveal reveal-delay-1 js-email-link" href="#contact">Contact / <span data-field="email">{{ email }}</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow reveal">Creative Freelancer Portfolio</span>
+            <h1 class="hero-title reveal reveal-delay-1"><span data-field="role">{{ role }}</span></h1>
+            <p class="hero-copy reveal reveal-delay-2" data-field="bio">{{ bio }}</p>
+            <div class="hero-actions reveal reveal-delay-3">
+              <a class="button button-secondary" href="#showcase">View Cases</a>
+              <a class="button button-primary js-email-link" href="#contact">Order a Project</a>
+            </div>
+          </div>
+          <aside class="hero-meta reveal reveal-delay-4">
+            <p class="hero-intro">I am <span data-field="name">{{ name }}</span>. I merge aesthetics and code to make brands stand apart from the competition.</p>
+            <p style="margin: 0; color: var(--muted); line-height: 1.75;">Bold digital systems, interactive layouts, and motion-led storytelling for premium clients who want to look impossible to ignore.</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="container"><div class="divider"></div></div>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Superpowers</h2>
+          <div class="skills-list reveal reveal-delay-1">
+            {% for skill in skills %}
+            <div class="skill-row" style="display: flex; justify-content: space-between; padding: 24px 0; font-size: 20px;">
+              <span class="skill-name">{{ skill }}</span>
+              <span class="skill-arrow" style="color: #ff007a;">[ ↗ ]</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="divider"></div></div>
+
+      <section class="section" id="showcase">
+        <div class="container">
+          <h2 class="section-title reveal">Portfolio Showcase</h2>
+          <div class="portfolio-grid">
+            <article class="project-card reveal reveal-delay-1">
+              <div class="project-inner">
+                <span class="project-tag">Brand Launch</span>
+                <h3 class="project-title">Neon Identity System</h3>
+                <p class="project-summary">A premium campaign site built to make a digital product feel high-voltage, fast, and culturally relevant from the first second.</p>
+                <div class="project-hidden">
+                  Visual language, landing-page architecture, motion hierarchy, and conversion-first interaction design for a bold market debut.
+                  <a class="project-link js-email-link" href="#contact">Open case ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal reveal-delay-2">
+              <div class="project-inner">
+                <span class="project-tag">Interactive Web</span>
+                <h3 class="project-title">Studio Portfolio Reframe</h3>
+                <p class="project-summary">A showcase system for a creative team that needed sharper authority, richer storytelling, and more memorable visual rhythm.</p>
+                <div class="project-hidden">
+                  Refined layout choreography, immersive gradients, hover mechanics, and narrative sequencing designed for stronger premium perception.
+                  <a class="project-link js-github-link" href="#contact">Open case ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal reveal-delay-3">
+              <div class="project-inner">
+                <span class="project-tag">Product Site</span>
+                <h3 class="project-title">Motion-Driven Conversion Layer</h3>
+                <p class="project-summary">A futuristic interface direction that transformed a standard product page into a branded performance experience.</p>
+                <div class="project-hidden">
+                  Scrolling flow, interaction states, CTA emphasis, and editorial pacing tailored to increase retention and elevate perceived value.
+                  <a class="project-link js-email-link" href="#contact">Open case ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal reveal-delay-4">
+              <div class="project-inner">
+                <span class="project-tag">Creative Tech</span>
+                <h3 class="project-title">Code Meets Art Direction</h3>
+                <p class="project-summary">A design-engineering collaboration model for brands that want unusual visuals without sacrificing implementation quality.</p>
+                <div class="project-hidden">
+                  Positioning, presentation systems, and polished UI delivery that helps creative brands look expensive and technically credible.
+                  <a class="project-link js-github-link" href="#contact">Open case ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="divider"></div></div>
+
+      <footer class="footer" id="contact">
+        <div class="container">
+          <div class="footer-panel reveal">
+            <h2 class="section-title" style="margin-bottom: 0.8rem;">Contacts & Socials</h2>
+            <p style="margin: 0; color: var(--muted); max-width: 40rem; line-height: 1.8;">For collaborations, portfolio requests, and project inquiries, choose the channel that fits your workflow best.</p>
+            <div class="footer-links">
+              <a class="footer-link js-email-link" href="#contact">
+                <span>Project Inquiry</span>
+                <small>fast reply</small>
+              </a>
+              <a class="footer-link js-email-link" href="#contact">
+                <span>Email</span>
+                <small data-field="email">{{ email }}</small>
+              </a>
+              <a class="footer-link js-github-link" href="#contact">
+                <span>GitHub</span>
+                <small data-field="github_link">{{ github_link }}</small>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const previewData = {
+        name: "Alex Morgan",
+        role: "Creative Developer / Brand Experience Designer",
+        bio: "I build bold digital experiences that blend interactive design, sharp motion direction, and frontend craft to make modern brands feel unforgettable.",
+        email: "hello@alexmorgan.studio",
+        github_link: "https://github.com/alexmorganstudio",
+        skills: ["Creative Direction", "Interactive Design", "Motion Systems", "Frontend", "Creative Coding", "Brand Launches", "Art Direction", "Experience Design"]
+      };
+
+      const isPlaceholder = (value) => /^\s*\{\{.*\}\}\s*$/.test(value);
+
+      document.querySelectorAll("[data-field]").forEach((node) => {
+        const key = node.getAttribute("data-field");
+        const current = (node.textContent || "").trim();
+        if (isPlaceholder(current) && previewData[key]) {
+          node.textContent = previewData[key];
+        }
+      });
+
+      const emailText = (document.querySelector('[data-field="email"]')?.textContent || "").trim();
+      const resolvedEmail = isPlaceholder(emailText) ? previewData.email : emailText;
+      const emailHref = resolvedEmail.startsWith("mailto:") ? resolvedEmail : "mailto:" + resolvedEmail;
+
+      const githubText = (document.querySelector('[data-field="github_link"]')?.textContent || "").trim();
+      const resolvedGithub = isPlaceholder(githubText) ? previewData.github_link : githubText;
+
+      document.querySelectorAll(".js-email-link").forEach((link) => {
+        link.setAttribute("href", emailHref);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+
+      document.querySelectorAll(".js-github-link").forEach((link) => {
+        link.setAttribute("href", resolvedGithub);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+
+      const skillsList = document.querySelector(".skills-list");
+      if (skillsList && skillsList.textContent.includes("{% for skill in skills %}")) {
+        skillsList.innerHTML = "";
+        previewData.skills.forEach((skill) => {
+          const row = document.createElement("div");
+          row.className = "skill-row";
+          row.style.display = "flex";
+          row.style.justifyContent = "space-between";
+          row.style.padding = "24px 0";
+          row.style.fontSize = "20px";
+          row.innerHTML = '<span class="skill-name"></span><span class="skill-arrow" style="color: #ff007a;">[ ↗ ]</span>';
+          row.querySelector(".skill-name").textContent = skill;
+          skillsList.appendChild(row);
+        });
+      }
+    }());
+  </script>
+</body>
+</html>

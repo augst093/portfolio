@@ -1,0 +1,91 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Go to top" [ref=e6] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=e7]: FX
+        - generic [ref=e8]:
+          - strong [ref=e9]: Alex Morgan
+          - generic [ref=e10]: Independent Product Partner
+      - link "Discuss a Project" [ref=e11] [cursor=pointer]:
+        - /url: https://t.me/alexmorganstudio
+  - main [ref=e12]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]: Available for large-scale engagements
+        - heading "Creating solutions that move business forward. Hello, I’m Alex Morgan" [level=1] [ref=e19]
+        - paragraph [ref=e20]: Senior Product Designer and Frontend Partner
+        - paragraph [ref=e21]: I help founders and ambitious teams shape premium digital products, clarify their positioning, and ship polished experiences that convert attention into revenue.
+        - link "Start on Telegram ->" [ref=e23] [cursor=pointer]:
+          - /url: https://t.me/alexmorganstudio
+          - text: Start on Telegram
+          - generic [ref=e24]: "->"
+      - generic [ref=e25]:
+        - article [ref=e26]:
+          - generic [ref=e27]: Positioning
+          - generic [ref=e28]: Premium
+          - paragraph [ref=e29]: Built for founders, operators, and teams that care about clarity, speed, and measurable outcomes.
+        - article [ref=e30]:
+          - generic [ref=e31]: Contact
+          - strong [ref=e32]: https://t.me/alexmorganstudio
+          - paragraph [ref=e33]: Fast feedback loops, direct communication, and delivery shaped around business priorities.
+    - generic [ref=e36]:
+      - article [ref=e37]:
+        - generic [ref=e38]: Track Record
+        - generic [ref=e39]: 08+
+        - heading "Years Building for Growth" [level=2] [ref=e40]
+        - paragraph [ref=e41]: From product strategy to launch-ready execution, every engagement is designed to shorten time-to-value.
+      - article [ref=e42]:
+        - generic [ref=e43]: Technology Stack
+        - heading "Tools chosen for scale, speed, and product confidence" [level=2] [ref=e44]
+        - generic [ref=e45]:
+          - text: "{% for tech in skills %}"
+          - generic [ref=e46]: "{{ tech }}"
+          - text: "{% endfor %}"
+      - article [ref=e47]:
+        - generic [ref=e48]: Why Teams Hire Me
+        - heading "I connect product thinking, execution discipline, and premium delivery under one roof." [level=2] [ref=e49]
+        - paragraph [ref=e50]: "I step in where business stakes are high: validating direction, designing clear systems, and shipping work that feels intentional from day one."
+      - article [ref=e51]:
+        - generic [ref=e52]: Case Signal
+        - generic [ref=e53]: "24"
+        - heading "Successful Launches and Strategic Iterations" [level=2] [ref=e54]
+        - paragraph [ref=e55]: Trusted for projects where polished UX, technical reliability, and commercial impact need to land together.
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]: Selected Work
+          - heading "Featured Cases" [level=2] [ref=e61]
+        - paragraph [ref=e62]: A small look at how premium execution can sharpen product perception, improve conversion, and create momentum for growth.
+      - generic [ref=e63]:
+        - article [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]: In Production
+            - heading "Stripe-like checkout revamp for a SaaS platform" [level=3] [ref=e67]
+            - paragraph [ref=e68]: Reframed the purchasing flow around trust, speed, and pricing clarity, turning a fragmented experience into a high-conviction revenue surface.
+            - link "Request the full case study" [ref=e69] [cursor=pointer]:
+              - /url: https://t.me/alexmorganstudio
+          - generic [ref=e70]:
+            - generic [ref=e71]: Business Result
+            - strong [ref=e72]: +31%
+            - paragraph [ref=e73]: Lift in completed payments after simplifying decision friction and redesigning the conversion journey.
+        - article [ref=e74]:
+          - generic [ref=e75]:
+            - generic [ref=e76]: Live Product
+            - heading "Apple-grade portfolio experience for a premium service brand" [level=3] [ref=e77]
+            - paragraph [ref=e78]: Built a presentation-led digital presence that elevated perceived value, clarified the offer, and made every interaction feel intentional.
+            - link "Talk through a similar build" [ref=e79] [cursor=pointer]:
+              - /url: https://t.me/alexmorganstudio
+          - generic [ref=e80]:
+            - generic [ref=e81]: Business Result
+            - strong [ref=e82]: 2.4x
+            - paragraph [ref=e83]: Increase in qualified inbound leads after repositioning the brand through stronger narrative and sharper interface design.
+    - generic [ref=e86]:
+      - generic [ref=e87]: Next Move
+      - heading "Ready to launch your project?" [level=2] [ref=e88]
+      - paragraph [ref=e89]: If the goal is to build something that looks expensive, feels precise, and performs in the real market, let’s shape it together.
+      - link "Open Telegram ->" [ref=e90] [cursor=pointer]:
+        - /url: https://t.me/alexmorganstudio
+        - text: Open Telegram
+        - generic [ref=e91]: "->"
+      - paragraph [ref=e92]: "Direct line: https://t.me/alexmorganstudio"

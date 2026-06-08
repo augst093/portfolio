@@ -1,0 +1,143 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Go to top" [ref=e6] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=e7]: FX
+        - generic [ref=e8]:
+          - strong [ref=e9]: Alex Morgan
+          - generic [ref=e10]: Independent Product Partner
+      - generic [ref=e11]:
+        - link "Selected Work" [ref=e12] [cursor=pointer]:
+          - /url: "#work"
+        - link "Book an Intro Call" [ref=e13] [cursor=pointer]:
+          - /url: mailto:hello@alexmorgan.studio
+  - main [ref=e14]:
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]: Available for high-value engagements
+        - heading "Designing digital experiences that make premium brands feel inevitable. I’m Alex Morgan" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Senior Product Designer and Frontend Partner
+        - paragraph [ref=e23]: I help founders and ambitious teams shape premium digital products, clarify positioning, and ship polished experiences that convert attention into revenue and long-term trust.
+        - generic [ref=e24]:
+          - link "Book an Intro Call ->" [ref=e25] [cursor=pointer]:
+            - /url: mailto:hello@alexmorgan.studio
+            - text: Book an Intro Call
+            - generic [ref=e26]: "->"
+          - link "View Selected Work ->" [ref=e27] [cursor=pointer]:
+            - /url: "#work"
+            - text: View Selected Work
+            - generic [ref=e28]: "->"
+        - list [ref=e29]:
+          - listitem [ref=e30]: Product strategy with design depth
+          - listitem [ref=e31]: Premium UI systems and conversion polish
+          - listitem [ref=e32]: Fast collaboration for founder-led teams
+      - generic [ref=e33]:
+        - article [ref=e34]:
+          - generic [ref=e35]: Value Design
+          - heading "Premium execution that feels sharper, faster, and more expensive." [level=3] [ref=e36]
+          - paragraph [ref=e37]: Ideal for portfolio-grade launches, positioning upgrades, and commercial redesigns that need to win trust fast.
+        - generic [ref=e38]:
+          - article [ref=e39]:
+            - generic [ref=e40]: Market Fit
+            - generic [ref=e41]: "24"
+            - paragraph [ref=e42]: Launches, redesigns, and strategic refreshes delivered with measurable business intent.
+          - article [ref=e43]:
+            - generic [ref=e44]: Contact
+            - heading "Email-first communication" [level=3] [ref=e45]
+            - paragraph [ref=e46]: Clear for US clients, easy to reply to, and better suited for proposal-driven work.
+            - generic [ref=e47]: hello@alexmorgan.studio
+    - generic [ref=e51]:
+      - generic [ref=e52]: Brand Positioning •
+      - generic [ref=e53]: Premium UI Systems •
+      - generic [ref=e54]: High-Conversion Flows •
+      - generic [ref=e55]: Motion Direction •
+      - generic [ref=e56]: Launch Strategy •
+      - generic [ref=e57]: Frontend Delivery •
+      - generic [ref=e58]: Brand Positioning •
+      - generic [ref=e59]: Premium UI Systems •
+      - generic [ref=e60]: High-Conversion Flows •
+      - generic [ref=e61]: Motion Direction •
+      - generic [ref=e62]: Launch Strategy •
+      - generic [ref=e63]: Frontend Delivery •
+    - generic [ref=e66]:
+      - article [ref=e67]:
+        - generic [ref=e68]: Track Record
+        - generic [ref=e69]: 08+
+        - heading "Years shaping digital products for growth-focused teams" [level=2] [ref=e70]
+        - paragraph [ref=e71]: From founder storytelling to polished interfaces, every engagement is built to increase clarity, perceived value, and momentum.
+      - article [ref=e74]:
+        - generic [ref=e75]: Technology Stack
+        - heading "Tools selected for speed, polish, and scalable product thinking" [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - generic [ref=e78]: Product Strategy
+          - generic [ref=e79]: UX Direction
+          - generic [ref=e80]: Frontend
+          - generic [ref=e81]: React
+          - generic [ref=e82]: Framer
+          - generic [ref=e83]: Brand Systems
+          - generic [ref=e84]: Motion Design
+          - generic [ref=e85]: Conversion UX
+      - article [ref=e86]:
+        - generic [ref=e87]: Why It Converts
+        - heading "I combine product narrative, design systems, and implementation discipline in one premium workflow." [level=2] [ref=e88]
+        - paragraph [ref=e89]: That means fewer handoff gaps, stronger visual consistency, and a final result that feels designed for business traction rather than just visual approval.
+      - article [ref=e90]:
+        - generic [ref=e91]: Delivery Model
+        - heading "Structured, senior-level collaboration without agency drag" [level=2] [ref=e92]
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - strong [ref=e95]: Strategic kickoff
+            - generic [ref=e96]: Week 1
+          - generic [ref=e97]:
+            - strong [ref=e98]: Design and narrative build
+            - generic [ref=e99]: Fast sprint
+          - generic [ref=e100]:
+            - strong [ref=e101]: Frontend polish and launch prep
+            - generic [ref=e102]: Production-ready
+    - generic [ref=e104]:
+      - generic [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e107]: Selected Work
+          - heading "Featured Cases" [level=2] [ref=e108]
+        - paragraph [ref=e109]: A curated look at how sharper narrative, premium interface design, and intentional motion can change perception and increase commercial confidence.
+      - generic [ref=e110]:
+        - article [ref=e111]:
+          - generic [ref=e112]:
+            - generic [ref=e113]: In Production
+            - heading "Conversion-focused redesign for a B2B SaaS billing experience" [level=3] [ref=e114]
+            - paragraph [ref=e115]: Repositioned a fragmented checkout into a calmer, higher-trust path with clearer pricing logic, stronger hierarchy, and fewer hesitation points.
+            - link "Request a similar engagement" [ref=e116] [cursor=pointer]:
+              - /url: mailto:hello@alexmorgan.studio
+          - generic [ref=e117]:
+            - generic [ref=e124]:
+              - generic [ref=e125]: Before
+              - generic [ref=e126]: After
+            - generic [ref=e127]:
+              - generic [ref=e128]: Business Result
+              - strong [ref=e129]: +31%
+              - paragraph [ref=e130]: Lift in completed payments after redesigning the flow around trust, clarity, and decision speed.
+        - article [ref=e131]:
+          - generic [ref=e132]:
+            - generic [ref=e133]: Live Product
+            - heading "High-end portfolio experience for a premium service brand entering the US market" [level=3] [ref=e134]
+            - paragraph [ref=e135]: Built a presentation-led website with more authority, better storytelling rhythm, and motion cues that made the offer feel established from the first screen.
+            - link "Ask about portfolio positioning" [ref=e136] [cursor=pointer]:
+              - /url: mailto:hello@alexmorgan.studio
+          - generic [ref=e137]:
+            - generic [ref=e144]:
+              - generic [ref=e145]: Initial
+              - generic [ref=e146]: Qualified Leads
+            - generic [ref=e147]:
+              - generic [ref=e148]: Business Result
+              - strong [ref=e149]: 2.4x
+              - paragraph [ref=e150]: Increase in qualified inbound conversations after sharpening both the message and the visual authority.
+    - generic [ref=e153]:
+      - generic [ref=e154]: Next Move
+      - heading "Ready to make your product feel unmistakably premium?" [level=2] [ref=e155]
+      - paragraph [ref=e156]: Whether you need a sharper portfolio, a high-conviction launch page, or a more commercial product experience, we can turn it into something clients instantly trust.
+      - link "Start the Conversation ->" [ref=e157] [cursor=pointer]:
+        - /url: mailto:hello@alexmorgan.studio
+        - text: Start the Conversation
+        - generic [ref=e158]: "->"
+      - paragraph [ref=e159]: "Best contact: hello@alexmorgan.studio"
