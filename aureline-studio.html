@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aureline Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --bg-soft: #121216;
+      --panel: rgba(255, 255, 255, 0.045);
+      --panel-strong: rgba(255, 255, 255, 0.07);
+      --text: #f6f1e9;
+      --muted: #b7b0a6;
+      --line: rgba(255, 255, 255, 0.09);
+      --gold: #d9b683;
+      --gold-soft: rgba(217, 182, 131, 0.28);
+      --cyan: #89c5da;
+      --rose: #d8849a;
+      --shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+      --radius-lg: 34px;
+      --radius-md: 24px;
+      --max: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Instrument Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(217, 182, 131, 0.12), transparent 24%),
+        radial-gradient(circle at 82% 14%, rgba(136, 197, 218, 0.1), transparent 24%),
+        radial-gradient(circle at 68% 78%, rgba(216, 132, 154, 0.08), transparent 24%),
+        linear-gradient(180deg, #0b0b0d 0%, #09090b 42%, #070709 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 92px 92px;
+      opacity: 0.12;
+      mask-image: radial-gradient(circle at center, black 36%, transparent 90%);
+      pointer-events: none;
+      animation: gridDrift 24s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(92px);
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .orb {
+      position: fixed;
+      width: 26rem;
+      height: 26rem;
+      border-radius: 999px;
+      filter: blur(110px);
+      opacity: 0.16;
+      z-index: -1;
+      pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-a {
+      top: -6rem;
+      left: -3rem;
+      background: rgba(217, 182, 131, 0.8);
+    }
+
+    .orb-b {
+      right: -5rem;
+      top: 20%;
+      background: rgba(137, 197, 218, 0.7);
+      animation-duration: 22s;
+    }
+
+    .orb-c {
+      bottom: -7rem;
+      left: 32%;
+      background: rgba(216, 132, 154, 0.55);
+      animation-duration: 20s;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(1.5rem, -1rem, 0) scale(1.08);
+      }
+      100% {
+        transform: translate3d(-1.5rem, 1.5rem, 0) scale(0.96);
+      }
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow,
+    .chip,
+    .project-meta,
+    .stat-label,
+    .service-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: revealUp 0.9s var(--ease) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10, 10, 12, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 2.4rem;
+      height: 2.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(145deg, rgba(217, 182, 131, 0.18), rgba(137, 197, 218, 0.08));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.7rem;
+    }
+
+    .header-link,
+    .cta-button,
+    .ghost-button,
+    .project-link {
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .header-link {
+      padding: 0.82rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      color: #ece6dd;
+      font-size: 0.92rem;
+    }
+
+    .header-link:hover {
+      transform: translateY(-3px);
+      border-color: rgba(217, 182, 131, 0.26);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero {
+      padding: 4.8rem 0 2.2rem;
+    }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background:
+        radial-gradient(circle at var(--mx, 18%) var(--my, 18%), rgba(255, 255, 255, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
+      box-shadow: var(--shadow);
+      padding: clamp(2rem, 5vw, 4rem);
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(217, 182, 131, 0.14), transparent 22%),
+        radial-gradient(circle at 14% 86%, rgba(137, 197, 218, 0.12), transparent 24%),
+        linear-gradient(120deg, rgba(255, 255, 255, 0.06), transparent 26%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.78fr);
+      gap: 1.4rem;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.58rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      box-shadow: 0 0 16px rgba(217, 182, 131, 0.6);
+    }
+
+    .hero-title {
+      margin: 1.3rem 0 1rem;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(3.3rem, 7vw, 6.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+      text-wrap: balance;
+    }
+
+    .hero-title span {
+      background: linear-gradient(92deg, #fff7ec 0%, #f0dcc1 36%, #b9d3dc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 47rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.8rem;
+    }
+
+    .cta-button,
+    .ghost-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .cta-button {
+      color: #0e0d0b;
+      background: linear-gradient(135deg, #f2d8b3 0%, #c8a56e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 38px rgba(201, 161, 103, 0.22);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 48px rgba(201, 161, 103, 0.28);
+    }
+
+    .ghost-button {
+      color: #ece6dd;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .ghost-button:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-aside {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .note-card,
+    .stat-card,
+    .project-card,
+    .service-card,
+    .cta-panel {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .note-card,
+    .stat-card {
+      padding: 1.25rem;
+    }
+
+    .note-card h3,
+    .service-card h3,
+    .project-card h3 {
+      margin: 0.9rem 0 0.65rem;
+      font-family: "Syne", sans-serif;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .note-card h3 {
+      font-size: 1.4rem;
+    }
+
+    .note-card p,
+    .stat-card p,
+    .project-card p,
+    .service-card p,
+    .section-intro,
+    .cta-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-value {
+      margin: 0.8rem 0 0.25rem;
+      font-family: "Syne", sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: -0.08em;
+      color: #fff7ec;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 2rem 0 1.6rem;
+      background: linear-gradient(90deg, transparent, rgba(217, 182, 131, 0.75), rgba(137, 197, 218, 0.75), transparent);
+      background-size: 220% 100%;
+      animation: lineFlow 7s linear infinite;
+    }
+
+    @keyframes lineFlow {
+      0% { background-position: 0% 0; }
+      100% { background-position: 220% 0; }
+    }
+
+    .section {
+      padding: 1rem 0 4.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3.6rem);
+      letter-spacing: -0.06em;
+      line-height: 0.95;
+    }
+
+    .section-intro {
+      max-width: 36rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 21rem;
+      padding: 1.35rem;
+      transition: transform 0.42s var(--ease), border-color 0.42s var(--ease), box-shadow 0.42s var(--ease);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.13), transparent 22%),
+        linear-gradient(180deg, transparent 28%, rgba(0, 0, 0, 0.36) 100%);
+      pointer-events: none;
+    }
+
+    .project-card.theme-gold {
+      background:
+        linear-gradient(160deg, rgba(217, 182, 131, 0.18), rgba(255, 255, 255, 0.03)),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .project-card.theme-cyan {
+      background:
+        linear-gradient(160deg, rgba(137, 197, 218, 0.2), rgba(255, 255, 255, 0.03)),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .project-card.theme-rose {
+      background:
+        linear-gradient(160deg, rgba(216, 132, 154, 0.18), rgba(255, 255, 255, 0.03)),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .project-card.theme-noir {
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(217, 182, 131, 0.06)),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .project-card.theme-ice {
+      background:
+        linear-gradient(160deg, rgba(137, 197, 218, 0.16), rgba(216, 132, 154, 0.1)),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .project-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-meta {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 0.48rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.18);
+      color: #ece6dd;
+    }
+
+    .project-card h3 {
+      font-size: 1.9rem;
+      line-height: 0.96;
+      max-width: 12ch;
+    }
+
+    .project-copy {
+      max-width: 30rem;
+    }
+
+    .project-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: fit-content;
+      padding-top: 1.2rem;
+      color: #fff7ec;
+      font-weight: 600;
+    }
+
+    .project-link:hover {
+      transform: translateX(5px);
+      color: #ffffff;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .service-card {
+      padding: 1.4rem;
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.16);
+      background: var(--panel-strong);
+    }
+
+    .service-kicker {
+      color: #efe3cf;
+    }
+
+    .cta-panel {
+      padding: clamp(1.8rem, 4vw, 3rem);
+      background:
+        radial-gradient(circle at top center, rgba(255,255,255,0.12), transparent 24%),
+        linear-gradient(140deg, rgba(217, 182, 131, 0.16), rgba(137, 197, 218, 0.08)),
+        rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-panel::before {
+      content: "";
+      position: absolute;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(217, 182, 131, 0.22), transparent 62%);
+      bottom: -8rem;
+      right: -4rem;
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .cta-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-panel h2 {
+      margin: 0.9rem 0 0.9rem;
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+    }
+
+    .cta-panel p {
+      max-width: 42rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .projects-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body::before {
+        background-size: 66px 66px;
+      }
+
+      .hero {
+        padding-top: 3.9rem;
+      }
+
+      .header-inner,
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+      }
+
+      .hero-shell,
+      .note-card,
+      .stat-card,
+      .project-card,
+      .service-card,
+      .cta-panel {
+        border-radius: 24px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-button,
+      .ghost-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand reveal" href="#top" aria-label="Back to top">
+          <span class="brand-mark">AA</span>
+          <span>Aureline Atelier</span>
+        </a>
+        <div class="header-actions">
+          <a class="header-link reveal delay-1" href="#selected-work">Selected Work</a>
+          <a class="header-link reveal delay-2" href="#services">Services</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-shell reveal" id="hero-shell">
+            <div class="hero-grid">
+              <div>
+                <span class="eyebrow reveal delay-1">Boutique Design-Engineering Studio</span>
+                <h1 class="hero-title reveal delay-2"><span>Premium websites, sharper positioning, and digital presence built to win better clients.</span></h1>
+                <p class="hero-copy reveal delay-3">Aureline Atelier is a boutique creative studio focused on high-conviction portfolio sites, launch pages, and modern brand presentation for freelancers, founders, and service businesses that need to look unmistakably top-tier online.</p>
+                <div class="hero-actions reveal delay-4">
+                  <a class="cta-button" href="#selected-work">Explore the Work</a>
+                  <a class="ghost-button" href="#services">See What We Build</a>
+                </div>
+              </div>
+
+              <div class="hero-aside">
+                <article class="note-card reveal delay-3">
+                  <span class="eyebrow" style="margin-bottom: 0;">Studio Positioning</span>
+                  <h3>Built for premium perception, trust, and conversion.</h3>
+                  <p>Not just visually strong websites, but digital presence designed to make independent talent and modern brands feel more expensive, more established, and easier to choose.</p>
+                </article>
+
+                <div class="stats-grid">
+                  <article class="stat-card reveal delay-4">
+                    <span class="stat-label">Live portfolio builds</span>
+                    <div class="stat-value">05</div>
+                    <p>Distinct concepts already published across multiple visual directions.</p>
+                  </article>
+
+                  <article class="stat-card reveal delay-5">
+                    <span class="stat-label">Studio approach</span>
+                    <div class="stat-value">01</div>
+                    <p>One clean link to show range, taste, and capability without sending scattered URLs.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="divider"></div></div>
+
+      <section class="section" id="selected-work">
+        <div class="container">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow">Portfolio Index</div>
+              <h2 class="section-title">Selected Work</h2>
+            </div>
+            <p class="section-intro reveal delay-1">A curated set of portfolio concepts and niche landing-page directions, spanning premium product presentation, creative self-branding, and sharper business-facing web identity.</p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card theme-cyan reveal delay-1">
+              <div class="project-inner">
+                <span class="project-meta">Creative / Futuristic</span>
+                <h3>Creative Freelancer Portfolio</h3>
+                <p class="project-copy">A bold, interactive personal brand page with neon energy, oversized typography, and stronger personality for visually driven positioning.</p>
+                <a class="project-link" href="https://portfolio-flame-seven-92.vercel.app/creative-freelancer-portfolio.html" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card theme-gold reveal delay-2">
+              <div class="project-inner">
+                <span class="project-meta">Premium / Productized</span>
+                <h3>Premium Freelancer Portfolio</h3>
+                <p class="project-copy">A refined, Apple-meets-Stripe style portfolio landing page focused on clarity, premium trust, and conversion-oriented presentation.</p>
+                <a class="project-link" href="https://portfolio-flame-seven-92.vercel.app/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card theme-noir reveal delay-3">
+              <div class="project-inner">
+                <span class="project-meta">Luxury / Editorial</span>
+                <h3>Blackgold</h3>
+                <p class="project-copy">A darker, more elevated visual direction built around authority, mood, and premium service positioning with a stronger sense of exclusivity.</p>
+                <a class="project-link" href="https://augst093.github.io/portfolio-fiverr/blackgold.html" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card theme-ice reveal delay-4">
+              <div class="project-inner">
+                <span class="project-meta">SaaS / Metrics-led</span>
+                <h3>Flowmetrics</h3>
+                <p class="project-copy">A more analytical, product-facing interface concept with a cleaner data story and conversion structure for software or dashboard brands.</p>
+                <a class="project-link" href="https://augst093.github.io/portfolio-fiverr/flowmetrics.html" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card theme-rose reveal delay-5" style="grid-column: 1 / -1;">
+              <div class="project-inner">
+                <span class="project-meta">Modern Startup / Bold Pitch</span>
+                <h3>Novaedge</h3>
+                <p class="project-copy">A sharper, venture-ready landing page concept with more momentum, stronger startup energy, and a clearer investor-or-client-facing narrative.</p>
+                <a class="project-link" href="https://augst093.github.io/portfolio-fiverr/novaedge.html" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="divider"></div></div>
+
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head">
+            <div class="reveal">
+              <div class="eyebrow">Offer</div>
+              <h2 class="section-title">What Aureline Builds</h2>
+            </div>
+            <p class="section-intro reveal delay-1">The work is positioned around visual authority, premium presentation, and helping service brands or solo operators look significantly more established online.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card reveal delay-1">
+              <div class="service-kicker">01 / Portfolio Systems</div>
+              <h3>Portfolio websites that feel more expensive.</h3>
+              <p>Custom presentation-focused pages for freelancers, consultants, and creatives who need stronger authority when prospects first land on their work.</p>
+            </article>
+
+            <article class="service-card reveal delay-2">
+              <div class="service-kicker">02 / Launch Pages</div>
+              <h3>Landing pages with sharper narrative and structure.</h3>
+              <p>Single-page launches built to clarify the offer, elevate perceived value, and move visitors toward a conversation or purchase with less friction.</p>
+            </article>
+
+            <article class="service-card reveal delay-3">
+              <div class="service-kicker">03 / Studio Direction</div>
+              <h3>Visual repositioning for brands that have outgrown generic.</h3>
+              <p>Design direction, layout systems, motion polish, and cleaner hierarchy for businesses that want a digital presence matching the quality of their service.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="container"><div class="divider"></div></div>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta-panel reveal">
+            <div class="eyebrow">Studio Note</div>
+            <h2>One link. Five live references. A much stronger first impression.</h2>
+            <p>If someone asks what kind of websites you can build, this page becomes the clean answer: premium, varied, intentional, and clearly positioned for serious client work.</p>
+            <div class="hero-actions" style="margin-top: 1.4rem;">
+              <a class="cta-button" href="https://portfolio-flame-seven-92.vercel.app/creative-freelancer-portfolio.html" target="_blank" rel="noopener noreferrer">Lead with the boldest example</a>
+              <a class="ghost-button" href="https://portfolio-flame-seven-92.vercel.app/" target="_blank" rel="noopener noreferrer">Open the premium main portfolio</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const hero = document.getElementById("hero-shell");
+      if (!hero) return;
+      hero.addEventListener("pointermove", function (event) {
+        const rect = hero.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        hero.style.setProperty("--mx", x.toFixed(2) + "%");
+        hero.style.setProperty("--my", y.toFixed(2) + "%");
+      });
+    }());
+  </script>
+</body>
+</html>
